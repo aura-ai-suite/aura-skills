@@ -1,5 +1,7 @@
 # Changelog
 
+To mark something **internal** (kept out of the Discord announcement): end the line with `<!-- interno -->`, or put it under a `### Interno` heading. The announcement is drafted from this file, and the leak check in the `aura-release` skill refuses it if it copies marked text.
+
 ## Unreleased
 
 - **Roster: GPT-6.1 Terra and OpenCode's Beam Free** (partial update, 2026-10-28; the rest of the table
