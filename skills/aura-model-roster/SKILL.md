@@ -5,7 +5,8 @@ description: Real, dated data on the AI models behind your coding agents — tie
 
 # Model roster
 
-> **Last reviewed: 2026-10-16** (partial update 2026-10-28: GPT-6.1 Terra, Beam Free only).
+> **Last reviewed: 2026-12-03** (new models, Codex default, dated notes; older rows kept from
+> 2026-10-16 unless `references/models.md` says otherwise).
 > **Freshness rule:** if today is more than 30 days after that date, tell the user *before*
 > assigning ("the model roster was last reviewed on <date>; want me to refresh it?") and offer to
 > refresh. Models, prices and quotas change monthly; a stale table assigns with confidence and
@@ -45,19 +46,23 @@ If you can't write the task that literally for an efficient model, it isn't an e
 ## 2. Pick by job
 
 The full table (every selectable model, price, limits, benchmarks, source key per number) is
-`references/models.md` — **load it only when choosing between models.** Read 2026-10-16.
+`references/models.md` — **load it only when choosing between models.** Read 2026-12-03.
 
 | Job | Start with | Why / watch for |
 |---|---|---|
-| Specs, the Gate, long tasks that bounced | Claude Opus 5.5 · GPT-6.1 Sol | Frontier. Fable 5.1 and GPT-6 Astra cost 2.5-5× more: only for what these failed |
-| Full feature with tests, written spec | Claude Sonnet 5.5 · DeepSeek V4.1-Flash · Gemini 4 Argon (self-reported scores) | Strong. Flash: write the API, security and async rules into the spec |
-| Bounded mechanical work | Claude Haiku 5.5 · GPT-6 Luna · Gemini 3.8 Flash | Efficient: `file:line`, zero open choices; the Gate re-runs every claim |
+| Specs, the Gate, long tasks that bounced | Claude Opus 5.5 · GPT-6.2 Sol | Frontier. Fable 5.2 and GPT-6.2 Astra cost 4× more ($8 / $40): only for what these failed |
+| Full feature with tests, written spec | Claude Sonnet 5.5 · DeepSeek V4.1-Flash · Gemini 4 Argon (self-reported scores) | Strong. Flash: write the API, security and async rules into the spec. Argon costs 2× since 2026-12-01 |
+| Bounded mechanical work | Claude Haiku 5.5 · GPT-6 Luna · GPT-6.1 Terra · Gemini 3.8 Flash | Efficient: `file:line`, zero open choices; the Gate re-runs every claim |
 | Reading, summarizing, bulk | Haiku 5.5 · Gemini 3.5 Flash-Lite | Read-only: no writes, no commits |
 
 - **Open-weight and ⚠️ rows** (Grok 4.7, Kimi K3, GLM-5.3, MiniMax M3) come from search summaries of
   vendor pages: re-open the source before assigning on them. ⚠️ they are not measured here.
-- **Dated prices:** Gemini 4 Argon doubles on 2026-12-01, Gemini 3.8 Flash on 2027-01-01.
-- **Gone soon:** Claude 4.6 models and GPT-OSS 120B leave Antigravity on 2026-11-02.
+- **Dated prices:** Gemini 4 Argon doubled on 2026-12-01 ($4 / $20); Gemini 3.8 Flash doubles on
+  2027-01-01.
+- **Antigravity changed:** on 2026-12-03 `agy models` listed only Gemini 4 Hydrogen (low → xhigh)
+  on one Pro plan. The list depends on the plan: run it, don't assume.
+- **Superseded:** Fable 5.1 → Fable 5.2 (Claude Code's `fable`); in Codex, GPT-6.2 Sol is the
+  default and `gpt-5.6-sol` / `gpt-5.6-terra` are hidden from the picker.
 - **Renamed:** `deepseek-v4-flash` routes to V4.1-Flash since 2026-09-10 — write `deepseek-flash`.
   `deepseek-v4-pro` is still V4-Pro (DeepSeek reversed the planned routing).
 - **Browser:** Claude Code has it with Claude in Chrome (measured); Codex sessions of the Aura
@@ -107,8 +112,8 @@ What the Aura team's own logs show (8 repos, closing logs and `Agent:` trailers,
 | Tool | How to list |
 |---|---|
 | Claude Code | `/model` opens the picker (no CLI listing); aliases `default`, `opus`, `sonnet`, `haiku`, `fable`, `best`, `opusplan`, or a full id |
-| Codex | `codex -m <id>`; the account's list is in `~/.codex/models_cache.json` (`visibility: list`); `codex` may live under nvm's Node, not on the PATH |
-| OpenCode | `opencode models` (487 ids on 2026-10-16: it lists the catalog, **not** which providers are logged in); `-m provider/model` |
+| Codex | `codex -m <id>`; the account's list is in `~/.codex/models_cache.json` (`visibility: list`); the default is `model` in `~/.codex/config.toml`; `codex` may live under nvm's Node, not on the PATH |
+| OpenCode | `opencode models` (443 ids on 2026-12-03: it lists the catalog, **not** which providers are logged in); `-m provider/model` |
 | Antigravity CLI | `agy models` — the ids your plan allows; the docs list more, gated by plan |
 
 ## 5. How to refresh

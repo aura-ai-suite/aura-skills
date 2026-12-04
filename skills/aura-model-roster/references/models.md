@@ -1,6 +1,8 @@
 # Models — the full per-model table
 
-Read **2026-10-16** from vendor pages (GPT-6.1 Terra and Beam Free added 2026-10-28; the rest not re-read). Load this only when choosing between models; `SKILL.md` has
+Read **2026-10-16** from vendor pages; GPT-6.1 Terra and Beam Free added 2026-10-28; **2026-12-03: GPT-6.2 Sol,
+GPT-6.2 Astra, Claude Fable 5.2 and Gemini 4 Hydrogen added, Gemini 4 Argon's dated price written as current**
+(the other rows not re-read). Load this only when choosing between models; `SKILL.md` has
 the tiers and the pick-by-job table. Prices are API list prices per 1M tokens: input / output
 (cache read). **List API price ≠ what a subscription charges you.** Benchmarks keep their name,
 version, effort and harness; never compare across benchmarks. "unverified" = no vendor page read.
@@ -17,12 +19,15 @@ subscription · **agy** Antigravity CLI (plan-gated).
 | **Claude Opus 5.5** `claude-opus-5-5` | CC, OC, agy (Pro+) | frontier | "long-running agentic coding and knowledge work" [A-models]. Max effort: Terminal-Bench 4.0 66.4% (xhigh), FrontierCode v1.1 54.4%, CursorBench 4.0 57.8%, GDPval-AA v2.1 1846, OSWorld 2.1 (partial) 81.8%, HLE with tools 67.7% [A-opus] | $4 / $20 ($0.20) [A-price] | 1M / 128K / Jun 2026 / 2026-09-22 [A-opus-pg] | Default effort `medium` [A-models]; thinking always on [A-opus-pg] |
 | **Claude Sonnet 5.5** `claude-sonnet-5-5` | CC, OC, agy (Pro+) | strong | "best combination of speed and intelligence" [A-models]. Terminal-Bench 4.0 70.6% (pass@1), OSWorld 2.1 offline 83.9%, GDPval-AA v2.1 1840, FrontierCode 1.1 52.1% at xhigh [A-haiku] | $2 / $10 ($0.10) [A-price] | 1M / 128K / Jun 2026 / 2026-09-28 [A-sonnet-pg] | Default effort `high`; non-default `temperature/top_p/top_k` → 400 [A-sonnet-pg]. Don't rank it against Opus on Terminal-Bench: different pages, effort unstated |
 | **Claude Haiku 5.5** `claude-haiku-5-5` | CC (subagent), OC, OC-Go | efficient | "compaction, summarization, and subagent work"; Sonnet/Opus 5.5 "remain better choices for complex agentic coding" [A-haiku]. Terminal-Bench 4.0 39.2%, OSWorld 2.1 offline 72.4%, GDPval-AA v2.1 1620 [A-haiku] | ≤100K: $0.10 / $0.50 ($0.01); >100K: $0.50 / $2.50 ($0.05) [A-price] | 1M / 128K / Jun 2026 / 2026-10-07 [A-models] | Adjustable effort, Low…Max [A-haiku] |
-| **Claude Fable 5.1** `claude-fable-5-1` | CC (`fable`), OC | frontier+, only for what Opus 5.5 failed | "demanding reasoning and long-horizon agentic work" [A-models]. Vendor's own table has it *below* Opus 5.5 on every row (Terminal-Bench 4.0 55.8% vs 66.4%) while calling the gap "narrower than these scores suggest" [A-opus]. Slower [A-models] | $10 / $50 ($0.25), 2.5× Opus [A-price] | 1M / 128K / Jun 2026 / 2026-09-01 [A-fable-pg] | Not the default anywhere; may bill to usage credits [CC-model]; forced tool use errors [A-fable-pg] |
+| **Claude Fable 5.2** `claude-fable-5-2` | CC (`fable`), OC (`openrouter/`) | frontier+, only for what Opus 5.5 failed | Vendor: use it "for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short"; up to 30% faster than Fable 5.1 [A-fable52][A-fable52-cl]. Benchmarks not read this round | $8 / $40 ($0.20); batch $4 / $20; fast mode $16 / $80 [A-fable52][A-price] | 1M / 128K / release 2026-11-09 [A-fable52-pg] | Read 2026-12-03. Counts toward up to 50% of weekly limits on Pro and Team standard seats [A-fable52] |
+| **Claude Fable 5.1** `claude-fable-5-1` — superseded by 5.2 | OC | frontier+, only for what Opus 5.5 failed | "demanding reasoning and long-horizon agentic work" [A-models]. Vendor's own table has it *below* Opus 5.5 on every row (Terminal-Bench 4.0 55.8% vs 66.4%) while calling the gap "narrower than these scores suggest" [A-opus]. Slower [A-models] | $10 / $50 ($0.25), 2.5× Opus [A-price] | 1M / 128K / Jun 2026 / 2026-09-01 [A-fable-pg] | Not the default anywhere; may bill to usage credits [CC-model]; forced tool use errors [A-fable-pg] |
 
 ## OpenAI
 
 | Model (id) | Via | Tier | Good at / not for | Price | Context / output / cutoff / release | Notes |
 |---|---|---|---|---|---|---|
+| **GPT-6.2 Astra** `gpt-6.2-astra` | CX, OC, `openai/` | frontier | "our new frontier model for your hardest projects" [O-62-ann]. Benchmarks not read this round | $8 / $40 [O-62-ann] | 1.05M (922K input) / 128K [O-62-astra]; Codex runs it with 272K unless `model_context_window` is set (measured 2026-12-03) [CX-models] | Release 2026-11-17 [O-62-ann]. Read 2026-12-03 |
+| **GPT-6.2 Sol** `gpt-6.2-sol` | CX (default), OC, `openai/` | frontier | "the efficient, versatile model for everyday work" [O-62-ann]. Benchmarks not read this round | $2 / $10 ($0.10), same as GPT-6.1 Sol; >272K input: 2× input, 1.5× output for the whole request [O-62-sol][O-price] | 1.05M (922K input) / 128K / cutoff 2026-06-01 [O-62-sol]; Codex runs it with 500K (measured 2026-12-03) | Release 2026-11-17 [O-62-ann]. Codex credits: 50 input / 2.5 cached / 250 output per 1M [O-62-sol]. Read 2026-12-03 |
 | **GPT-6 Astra** `gpt-6-astra` | CX, OC, `openai/` | frontier | "most capable model for the most demanding work" [O-api]. Terminal-Bench 4.0 57.9% at high effort "as reported by OpenAI" vs Opus 5.5 66.4% (xhigh): third-party-reported, different effort [A-opus]; FrontierSWE v2 65.5% vs Argon 55.0% in Google's card [G-card] | $10 / $50 ($1.00) [O-price] | 1.05M / 128K / 2026-04-30 [O-api] | Computer use, web search, file search; Ultra effort in Codex [O-api][CX-models]. Enterprise trusted-access first: unverified |
 | **GPT-6.1 Sol** `gpt-6.1-sol` | CX, OC, `openai/` | frontier (vendor: "near-Astra performance … at a lower cost") [CX-models] | "close to Astra on complex coding, computer use, and professional work" [O-model]. Announcement benchmarks not re-read (HTTP 403): unverified this round | $2 / $10 ($0.10); >272K input: 2× input, 1.5× output for the whole request [O-model][O-price] | 1.05M / 128K / 2026-04-30 [O-model]; release date unverified | Efforts low→max [O-api]; Codex default; not on Free/Go [CX-models] |
 | **GPT-6.1 Terra** `gpt-6.1-terra` | CX (CLI ≥ 0.159.0), API; OC unverified | efficient→strong | "fast, efficient model" for visual reasoning, computer use and writing; for the hardest coding "GPT-6.1 Sol and GPT-6 Astra remain the best option" [O-terra-ann]. Terminal-Bench 4.0 **50.3%** at max effort (GPT-5.6 Terra published 21.5%); OSWorld 2.1 offline and Agents' Last Exam v1 are charts without readable numbers; internal factual-error rate 16.7% (low effort) → 4.3% (max) [O-terra-ann]. Vendor-reported: not comparable to Sonnet 5.5's 70.6% (other page, effort unstated) | $1 / $5 ($0.05); vendor: 50% below GPT-5.6 Terra and GPT-6.1 Sol [O-terra][O-terra-ann] | 1.05M / 128K / cutoff 2026-06-01 [O-terra]; release date not stated ("from today") | Efforts none→max, default `medium` [O-terra]. Plus, Pro, Enterprise, Edu in ChatGPT Work and Codex; not listed for the Codex IDE extension [O-terra-ann][CX-models]. Vendor claims at max effort: >3× more token-efficient and ~9× lower cost per task than Opus 5.5, >3× faster than Astra/Sol. Reaches the *critical* cybersecurity threshold in OpenAI's Preparedness Framework [O-terra-ann]. Read 2026-10-28 |
@@ -34,7 +39,8 @@ subscription · **agy** Antigravity CLI (plan-gated).
 
 | Model (id) | Via | Tier | Good at / not for | Price | Context / output / cutoff / release | Notes |
 |---|---|---|---|---|---|---|
-| **Gemini 4 Argon** `gemini-4-argon` | agy (Pro+), OC | frontier | "flagship reasoning model for complex software engineering" [G-argon]. Self-reported: DeepSWE v1.1 77.9%, Terminal-Bench 4.0 57.4%, FrontierSWE v2 55.0%, OSWorld 2.0 offline partial 69.2%, AutomationBench 51.3% [G-card]. "can hallucinate … occasionally slow or time out" [G-card] | $2 / $10 ($0.10) until 2026-11-30, then $4 / $20 ($0.20) from 2026-12-01 [G-price] | 1,048,576 / 65,536 / March 2026 / card 2026-10-13 [G-argon][G-card] | Computer use is Preview; in the App, CLI and IDE extensions, not the standalone IDE [AG-models] |
+| **Gemini 4 Argon** `gemini-4-argon` | agy (Pro+), OC | frontier | "flagship reasoning model for complex software engineering" [G-argon]. Self-reported: DeepSWE v1.1 77.9%, Terminal-Bench 4.0 57.4%, FrontierSWE v2 55.0%, OSWorld 2.0 offline partial 69.2%, AutomationBench 51.3% [G-card]. "can hallucinate … occasionally slow or time out" [G-card] | **$4 / $20 ($0.20) since 2026-12-01**; was $2 / $10 ($0.10) [G-price] | 1,048,576 / 65,536 / March 2026 / card 2026-10-13 [G-argon][G-card] | Computer use is Preview; in the App, CLI and IDE extensions, not the standalone IDE [AG-models] |
+| **Gemini 4 Hydrogen** `gemini-4-hydrogen` | agy (low → xhigh), OC (`openrouter/`) | strong, not placed higher until read further | Google: "for agentic workflows" [G-hydrogen]. Benchmarks not read this round | $1.50 / $7.50 flat across the 1M window per the launch post; Google Cloud's page charges long-context rates above 200K: sources disagree ⚠️ [G-hydrogen][G-cloud] | 1,048,576 / up to 64K synchronous output [G-hydrogen-card] | Implicit caching only [G-cloud]. Read 2026-12-03 ⚠️ search summaries |
 | **Gemini 3.8 Flash** `gemini-3.8-flash` | agy (all plans), OC, OC-Go | efficient→strong | "most capable Flash model … long-running software engineering" [G-flash]; benchmark unverified | $0.75 / $3.75 ($0.075) until 2027-01-01, then $1.50 / $7.50 [G-price] | 1,048,576 / 65,536 / cutoff not stated / Sept 2026 [G-flash] | `minimal` thinking unsupported [G-flash] |
 | **Gemini 3.5 Flash-Lite** `gemini-3.5-flash-lite` | OC | efficient (read-only, bulk), price only | unverified | $0.30 / $2.50 ($0.03) [G-price] | not read | — |
 
@@ -62,7 +68,7 @@ Listed in `opencode models` but not source-read (existence only): `qwen3.8-max`,
 `qwen3.7-plus` [Q-list], `mistral-large-4` [Mis-ov], `muse-spark-1.3`, `mimo-v2.6-*`, `longcat-*`,
 `nemotron-*`, `step-5-preview`, `hy3/hy4`, `big-pickle`, `space-bunny`.
 
-## Sources (read 2026-10-16)
+## Sources (read 2026-10-16 unless marked)
 
 - [A-models] https://platform.claude.com/docs/en/about-claude/models/overview
 - [A-price] https://platform.claude.com/docs/en/about-claude/pricing
@@ -78,6 +84,15 @@ Listed in `opencode models` but not source-read (existence only): `qwen3.8-max`,
 - [O-terra] https://developers.openai.com/api/docs/models/gpt-6.1-terra (read 2026-10-28)
 - [O-terra-ann] https://openai.com/es-ES/index/introducing-gpt-6-1-terra/ — returned 403 to our fetch; text pasted by the user from the official page on 2026-10-28, charts without numbers not transcribed
 - [CX-models] https://learn.chatgpt.com/docs/models
+- [O-62-ann] https://openai.com/index/introducing-gpt-6-2-astra-sol/ (read 2026-12-03, search summary ⚠️)
+- [O-62-sol] https://developers.openai.com/api/docs/models/gpt-6.2-sol (read 2026-12-03, search summary ⚠️)
+- [O-62-astra] https://developers.openai.com/api/docs/models/gpt-6.2-astra (read 2026-12-03, search summary ⚠️)
+- [A-fable52] https://www.anthropic.com/claude-fable-and-mythos-5-2 (read 2026-12-03, search summary ⚠️)
+- [A-fable52-pg] https://platform.claude.com/docs/en/models/fable-5-2/overview (read 2026-12-03, search summary ⚠️)
+- [A-fable52-cl] https://claude.com/changelog/claude-fable-5-2-and-mythos-5-2 (read 2026-12-03, search summary ⚠️)
+- [G-hydrogen] https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/ (read 2026-12-03, search summary ⚠️)
+- [G-hydrogen-card] https://deepmind.google/models/model-cards/gemini-4-hydrogen/ (read 2026-12-03, search summary ⚠️)
+- [G-cloud] https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-hydrogen (read 2026-12-03, search summary ⚠️)
 - [DS-card] https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
 - [DS-price] https://api-docs.deepseek.com/quick_start/pricing
 - [DS-log] https://api-docs.deepseek.com/updates/
