@@ -4,6 +4,10 @@ To mark something **internal** (kept out of the Discord announcement): end the l
 
 ## Unreleased
 
+- **Roster: December models** (reviewed 2026-12-03). GPT-6.2 Sol (Codex's new default) and GPT-6.2 Astra,
+  Claude Fable 5.2 ($8 / $40, replacing 5.1) and Gemini 4 Hydrogen (what Antigravity lists today), each with the
+  vendor's page and the date read. Gemini 4 Argon's December price and Antigravity's shorter list are written as
+  facts, not as upcoming dates. Benchmarks for the new models were not read this round.
 - **Roster: GPT-6.1 Terra and OpenCode's Beam Free** (partial update, 2026-10-28; the rest of the table
   was not re-read). Terra from OpenAI's API model page, the Codex models page and the official announcement (text
   pasted by the user: our fetch got 403); Beam Free from the OpenCode Zen page — its identity as Reflection Beam comes from a
