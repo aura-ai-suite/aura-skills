@@ -5,6 +5,10 @@ One section per active task. Each agent edits only its own section. Pull before 
 Delivery for this round: **commit on your task branch, do not push** (the user decides what goes
 to the public remote). The Gate merges into local `main`.
 
+## roster-gpt-6-3-astra — opencode (pending ack) — 2026-12-13 — assigned by claude-1
+
+Spec: `.aura/specs/roster-gpt-6-3-astra.md`.
+
 ## roster-december-refresh — claude-6 · claude-code·opus-5.5 — 2026-12-03 — ready for Gate
 
 ### Handoff — roster-december-refresh · claude-code·opus-5.5 · 2026-12-03
