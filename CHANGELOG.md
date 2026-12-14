@@ -4,6 +4,12 @@ To mark something **internal** (kept out of the Discord announcement): end the l
 
 ## Unreleased
 
+- **Roster: GPT-6.3 Astra and Gemini 4 Neon** (reviewed 2026-12-13). Astra 6.3 replaces 6.2 at the same price
+  ($8 / $40), with the vendor's Terminal-Bench 4.1 67.3% at $4.40 per task, persistent mode, native audio and
+  video, and its "may keep going past warnings" note; 6.2's row is kept and marked superseded. Neon, missing from
+  the table, added from Google's API page and model card ($3 / $15, 1M unified context), with the disagreement
+  between Google's and OpenAI's Terminal-Bench numbers written down. Codex's current model on this machine and the
+  OpenCode model count re-measured the same day.
 - **Roster: December models** (reviewed 2026-12-03). GPT-6.2 Sol (Codex's new default) and GPT-6.2 Astra,
   Claude Fable 5.2 ($8 / $40, replacing 5.1) and Gemini 4 Hydrogen (what Antigravity lists today), each with the
   vendor's page and the date read. Gemini 4 Argon's December price and Antigravity's shorter list are written as

@@ -5,8 +5,8 @@ description: Real, dated data on the AI models behind your coding agents — tie
 
 # Model roster
 
-> **Last reviewed: 2026-12-03** (new models, Codex default, dated notes; older rows kept from
-> 2026-10-16 unless `references/models.md` says otherwise).
+> **Last reviewed: 2026-12-13** (GPT-6.3 Astra and Gemini 4 Neon from the vendors' pages; the rows read on
+> 2026-12-03 keep their dates, older ones 2026-10-16 unless `references/models.md` says otherwise).
 > **Freshness rule:** if today is more than 30 days after that date, tell the user *before*
 > assigning ("the model roster was last reviewed on <date>; want me to refresh it?") and offer to
 > refresh. Models, prices and quotas change monthly; a stale table assigns with confidence and
@@ -46,11 +46,11 @@ If you can't write the task that literally for an efficient model, it isn't an e
 ## 2. Pick by job
 
 The full table (every selectable model, price, limits, benchmarks, source key per number) is
-`references/models.md` — **load it only when choosing between models.** Read 2026-12-03.
+`references/models.md` — **load it only when choosing between models.** Read 2026-12-13.
 
 | Job | Start with | Why / watch for |
 |---|---|---|
-| Specs, the Gate, long tasks that bounced | Claude Opus 5.5 · GPT-6.2 Sol | Frontier. Fable 5.2 and GPT-6.2 Astra cost 4× more ($8 / $40): only for what these failed |
+| Specs, the Gate, long tasks that bounced | Claude Opus 5.5 · GPT-6.3 Astra | Frontier. GPT-6.3 Astra costs the same as 6.2 ($8 / $40) and reports Terminal-Bench 4.1 67.3% at $4.40 per task vs Opus 5.5's 65.8% at $14.30 — vendor-reported, one page. Fable 5.2 costs 4× more: only for what these failed |
 | Full feature with tests, written spec | Claude Sonnet 5.5 · DeepSeek V4.1-Flash · Gemini 4 Argon (self-reported scores) | Strong. Flash: write the API, security and async rules into the spec. Argon costs 2× since 2026-12-01 |
 | Bounded mechanical work | Claude Haiku 5.5 · GPT-6 Luna · GPT-6.1 Terra · Gemini 3.8 Flash | Efficient: `file:line`, zero open choices; the Gate re-runs every claim |
 | Reading, summarizing, bulk | Haiku 5.5 · Gemini 3.5 Flash-Lite | Read-only: no writes, no commits |
@@ -61,8 +61,18 @@ The full table (every selectable model, price, limits, benchmarks, source key pe
   2027-01-01.
 - **Antigravity changed:** on 2026-12-03 `agy models` listed only Gemini 4 Hydrogen (low → xhigh)
   on one Pro plan. The list depends on the plan: run it, don't assume.
-- **Superseded:** Fable 5.1 → Fable 5.2 (Claude Code's `fable`); in Codex, GPT-6.2 Sol is the
-  default and `gpt-5.6-sol` / `gpt-5.6-terra` are hidden from the picker.
+- **Superseded:** Fable 5.1 → Fable 5.2 (Claude Code's `fable`); GPT-6.2 Astra → 6.3 Astra at the same
+  price, so 6.3 is the only Astra pick. In Codex, this machine's `config.toml` names `gpt-6.3-astra`
+  (measured 2026-12-13), and `gpt-5.6-sol` / `gpt-5.6-terra` are hidden from the picker.
+- **GPT-6.3 Astra, watch out:** its own page says it may "continue despite warnings or take actions beyond
+  what the user asked" — write the scope into the spec, and use `persistent` only when hours of unattended work is the point.
+- **Visual/frontend work:** reviewers preferred GPT-6.3 Astra's sites over GPT-6.2 Astra's in ~4 of 5
+  of 855 prompts (vendor-reported) [O-63-ann]. Same price as 6.2: no reason to keep 6.2 for visuals.
+- **Gemini 4 Neon is new to this table** ($3 / $15, 1M unified context): Google's card reports
+  Terminal-Bench 4.1 65.2% (cheating-adjusted) against Opus 5.5's 65.8%, and OpenAI's launch table
+  says 61.2% — the two sources disagree on the adjustment, so don't rank it on that number alone.
+  On this machine it is reachable only through OpenCode's `openrouter/` ids; `agy models` lists
+  Hydrogen, not Neon (measured 2026-12-13).
 - **Renamed:** `deepseek-v4-flash` routes to V4.1-Flash since 2026-09-10 — write `deepseek-flash`.
   `deepseek-v4-pro` is still V4-Pro (DeepSeek reversed the planned routing).
 - **Browser:** Claude Code has it with Claude in Chrome (measured); Codex sessions of the Aura
@@ -113,7 +123,7 @@ What the Aura team's own logs show (8 repos, closing logs and `Agent:` trailers,
 |---|---|
 | Claude Code | `/model` opens the picker (no CLI listing); aliases `default`, `opus`, `sonnet`, `haiku`, `fable`, `best`, `opusplan`, or a full id |
 | Codex | `codex -m <id>`; the account's list is in `~/.codex/models_cache.json` (`visibility: list`); the default is `model` in `~/.codex/config.toml`; `codex` may live under nvm's Node, not on the PATH |
-| OpenCode | `opencode models` (443 ids on 2026-12-03: it lists the catalog, **not** which providers are logged in); `-m provider/model` |
+| OpenCode | `opencode models` (403 ids on 2026-12-13: it lists the catalog, **not** which providers are logged in); `-m provider/model` |
 | Antigravity CLI | `agy models` — the ids your plan allows; the docs list more, gated by plan |
 
 ## 5. How to refresh
