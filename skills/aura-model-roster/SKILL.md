@@ -77,8 +77,10 @@ The full table (every selectable model, price, limits, benchmarks, source key pe
   On this machine it is reachable only through OpenCode's `openrouter/` ids; `agy models` lists
   Hydrogen, not Neon (measured 2026-12-13).
 - **Updated in place (2026-12-14):** `deepseek-flash` is now served by **V4.1-Flash-1214** (parallel
-  tool calls, shorter wall-clock on long tasks), same price, same call. Its scores are in images on the
-  news page and were not read: the 74.2 / 69.8 numbers are the previous build's.
+  tool calls, shorter wall-clock on long tasks), same price, same call. Scores from the vendor's
+  model card (HF, pasted by the user 2026-12-15), **Claude Code harness**: Terminal-Bench 4.1 **61.1**
+  (1017: 39.2; GPT-6.2 Sol 61.5; Opus 5.5 66.4), OSWorld V2.1 83.3* (offline subset), SWE-sweep 13.1.
+  DeepSWE v1.1 for 1214 not given: the 74.2 / 69.8 numbers are the previous build's.
   `GET https://api.deepseek.com/models` (2026-12-15) lists only `deepseek-flash` and `deepseek-v4-pro`:
   `deepseek-reasoner` is gone. Anthropic-format endpoint: `https://api.deepseek.com/anthropic`.
 - **Renamed:** `deepseek-v4-flash` routes to V4.1-Flash since 2026-09-10 — write `deepseek-flash`.
