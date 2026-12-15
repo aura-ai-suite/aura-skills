@@ -5,7 +5,8 @@ description: Real, dated data on the AI models behind your coding agents — tie
 
 # Model roster
 
-> **Last reviewed: 2026-12-13** (GPT-6.3 Astra and Gemini 4 Neon from the vendors' pages; the rows read on
+> **Last reviewed: 2026-12-15** (DeepSeek V4.1-Flash-1214 behind `deepseek-flash`; Antigravity speed; 2026-12-13:
+> GPT-6.3 Astra and Gemini 4 Neon from the vendors' pages; the rows read on
 > 2026-12-03 keep their dates, older ones 2026-10-16 unless `references/models.md` says otherwise).
 > **Freshness rule:** if today is more than 30 days after that date, tell the user *before*
 > assigning ("the model roster was last reviewed on <date>; want me to refresh it?") and offer to
@@ -61,6 +62,8 @@ The full table (every selectable model, price, limits, benchmarks, source key pe
   2027-01-01.
 - **Antigravity changed:** on 2026-12-03 `agy models` listed only Gemini 4 Hydrogen (low → xhigh)
   on one Pro plan. The list depends on the plan: run it, don't assume.
+- 🔴 **Antigravity is slow (measured 2026-12-15):** a two-line CSS/JSX fix took ~2.5 h from
+  assignment to handoff; the user dropped it. Handoff honest, green held. Keep it off the critical path.
 - **Superseded:** Fable 5.1 → Fable 5.2 (Claude Code's `fable`); GPT-6.2 Astra → 6.3 Astra at the same
   price, so 6.3 is the only Astra pick. In Codex, this machine's `config.toml` names `gpt-6.3-astra`
   (measured 2026-12-13), and `gpt-5.6-sol` / `gpt-5.6-terra` are hidden from the picker.
@@ -73,6 +76,11 @@ The full table (every selectable model, price, limits, benchmarks, source key pe
   says 61.2% — the two sources disagree on the adjustment, so don't rank it on that number alone.
   On this machine it is reachable only through OpenCode's `openrouter/` ids; `agy models` lists
   Hydrogen, not Neon (measured 2026-12-13).
+- **Updated in place (2026-12-14):** `deepseek-flash` is now served by **V4.1-Flash-1214** (parallel
+  tool calls, shorter wall-clock on long tasks), same price, same call. Its scores are in images on the
+  news page and were not read: the 74.2 / 69.8 numbers are the previous build's.
+  `GET https://api.deepseek.com/models` (2026-12-15) lists only `deepseek-flash` and `deepseek-v4-pro`:
+  `deepseek-reasoner` is gone. Anthropic-format endpoint: `https://api.deepseek.com/anthropic`.
 - **Renamed:** `deepseek-v4-flash` routes to V4.1-Flash since 2026-09-10 — write `deepseek-flash`.
   `deepseek-v4-pro` is still V4-Pro (DeepSeek reversed the planned routing).
 - **Browser:** Claude Code has it with Claude in Chrome (measured); Codex sessions of the Aura
@@ -94,6 +102,8 @@ YYYY-MM-DD · <tool·model> (effort) · <task> · ✅/❌ deliverable, tests · 
 What the Aura team's own logs show (8 repos, closing logs and `Agent:` trailers, 2026-06-07 →
 2026-10-16; measured unless marked inferred; anonymized in the aura-skills repo, `.aura/research/`):
 
+- 🟢 **Cheap and good: the default for well-specified work (user, 2026-12-15).** Prefer
+  `deepseek-flash` (1214) over pricier models for anything a written spec covers.
 - 🟢 **The cheapest model gave the cleanest protocol.** DeepSeek V4.1-Flash: 233 tasks
   (2026-08-11 → 2026-10-14), 0 false greens; in one repo's registry 23 rows, 0 false greens, and
   it stopped and asked on ≥4 occasions (2026-09-27 → 2026-10-08). Defects: synchronous Rust

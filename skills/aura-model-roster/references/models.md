@@ -51,7 +51,7 @@ subscription · **agy** Antigravity CLI (plan-gated).
 
 | Model (id) | Via | Tier | Good at / not for | Price | Context / output / release | Notes |
 |---|---|---|---|---|---|---|
-| **DeepSeek V4.1-Flash** `deepseek-flash` (OC `deepseek-v4.1-flash`) | OC, OC-Go, `deepseek/` | strong with a written API | Max effort, N=8: DeepSWE v1.1 mini-SWE 74.2, **Claude Code 69.8**, Codex 65.6, OpenCode 65.5; Terminal-Bench 2.1 OpenCode 85.0, Claude Code 88.0, Codex 84.1; Terminal-Bench 4.0 31.2; SimpleQA-Verified 42.3 (base, 25-shot) [DS-card] | Off-peak $0.15 / $0.60 ($0.003); peak 2× [DS-price] | 1M / 384K / 2026-09-10 [DS-price][DS-log] | Peak 01:00–04:00 and 06:00–10:00 UTC Mon–Fri [DS-price]; vision supported |
+| **DeepSeek V4.1-Flash-1214** `deepseek-flash` (OC `deepseek-v4.1-flash`) | OC, OC-Go, `deepseek/`, Anthropic-format endpoint | strong with a written API | 1214 (2026-12-14): parallel tool calls, better performance–wall-clock on DeepSWE v1.1 and Terminal-Bench 4.1; vendor numbers in images, not read [DS-1214]. Previous build, max effort, N=8: DeepSWE v1.1 mini-SWE 74.2, **Claude Code 69.8**, Codex 65.6, OpenCode 65.5; Terminal-Bench 2.1 OpenCode 85.0, Claude Code 88.0, Codex 84.1; Terminal-Bench 4.0 31.2; SimpleQA-Verified 42.3 (base, 25-shot) [DS-card] | Off-peak $0.15 / $0.60 ($0.003); peak 2× [DS-price] | 1M / 384K / 1214 since 2026-12-14 [DS-price][DS-1214] | Concurrency 2500. Peak 01:00–04:00 and 06:00–10:00 UTC Mon–Fri [DS-price]; vision supported |
 | **DeepSeek V4-Pro** `deepseek-v4-pro` | OC, OC-Go, `deepseek/` | strong (written API), not re-measured | Not Flash: DeepSeek kept Pro "after September 14, 2026" [DS-log]; no benchmark read | Off-peak $0.66 / $1.98 ($0.022); peak 2× [DS-price] | 1M / 384K [DS-price] | No vision [DS-price] |
 
 ## Other vendors — ⚠️ cells from search summaries, not full fetches
@@ -101,7 +101,8 @@ Listed in `opencode models` but not source-read (existence only): `qwen3.8-max`,
 - [G-hydrogen-card] https://deepmind.google/models/model-cards/gemini-4-hydrogen/ (read 2026-12-03, search summary ⚠️)
 - [G-cloud] https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-hydrogen (read 2026-12-03, search summary ⚠️)
 - [DS-card] https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
-- [DS-price] https://api-docs.deepseek.com/quick_start/pricing
+- [DS-price] https://api-docs.deepseek.com/quick_start/pricing (read 2026-12-15)
+- [DS-1214] https://api-docs.deepseek.com/news/news261214/ (read 2026-12-15)
 - [DS-log] https://api-docs.deepseek.com/updates/
 - [G-argon] https://ai.google.dev/gemini-api/docs/models/gemini-4-argon
 - [G-flash] https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash
